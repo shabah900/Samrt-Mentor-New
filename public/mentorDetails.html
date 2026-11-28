@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Details - Smart Mentor</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Dynamic Navbar Placeholder -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+    
+    <!-- Navigation Back Link -->
+    <div class="mb-6">
+      <a href="findTutor.html" class="inline-flex items-center text-xs font-bold text-slate-600 hover:text-emerald-600 transition gap-2">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Mentor Search</span>
+      </a>
+    </div>
+
+    <!-- Mentor Card -->
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden" id="mentor-details-card">
+      
+      <!-- Top Color Banner -->
+      <div class="h-40 bg-gradient-to-r from-emerald-500 via-teal-600 to-blue-600 relative">
+        <div class="absolute -bottom-14 left-8 sm:left-12 flex items-end gap-5">
+          <div class="w-28 h-28 rounded-3xl bg-white p-2 shadow-xl">
+            <div class="w-full h-full rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white text-4xl font-black">
+              <span id="mentor-initial">M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Profile Header -->
+      <div class="pt-20 pb-6 px-8 sm:px-12 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-3xl font-black text-slate-900" id="mentor-name">Loading...</h1>
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-200" id="mentor-badge-dept">
+              Department
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium mt-1">
+            Student ID: <span class="font-bold text-slate-700" id="mentor-id-text">...</span> • 
+            <span class="text-emerald-600 font-bold">Verified Senior Mentor</span>
+          </p>
+        </div>
+
+        <a id="email-mentor-btn" href="#" class="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-emerald-500/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Contact Mentor</span>
+        </a>
+      </div>
+
+      <!-- Attributes Grid -->
+      <div class="p-8 sm:p-12 space-y-8">
+        
+        <!-- Specialization / Good At -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-award text-emerald-500"></i> Course Specialization & Skills
+          </h3>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6">
+            <p class="text-base font-semibold text-slate-800 leading-relaxed" id="mentor-good-at">
+              ...
+            </p>
+          </div>
+        </div>
+
+        <!-- Two Column Meta: Availability & Contact -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          
+          <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-6 space-y-2">
+            <div class="flex items-center gap-3 text-blue-700 font-bold text-sm">
+              <i class="fa-solid fa-clock text-lg"></i>
+              <span>Available Time & Days</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800 pt-1" id="mentor-available-time">
+              Flexible / On Request
+            </p>
+            <p class="text-xs text-slate-500">Mentors prefer booking meetings at least 24 hours in advance.</p>
+          </div>
+
+          <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-6 space-y-2">
+            <div class="flex items-center gap-3 text-emerald-700 font-bold text-sm">
+              <i class="fa-solid fa-envelope text-lg"></i>
+              <span>Direct University Email</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800 pt-1 font-mono break-all" id="mentor-email">
+              ...
+            </p>
+            <p class="text-xs text-slate-500">Official student email for scheduling mentorship sessions.</p>
+          </div>
+
+        </div>
+
+        <!-- Mentorship Etiquette Guidelines -->
+        <div class="border border-slate-100 rounded-2xl p-6 bg-slate-50/50">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Tips for Your First Message:</h4>
+          <ul class="text-xs text-slate-500 space-y-1.5 list-disc list-inside">
+            <li>State your course code, current topic or lab task clearly in the subject.</li>
+            <li>Mention specific problem sheets, slides, or compiler errors you are facing.</li>
+            <li>Suggest 2-3 time windows that match the mentor's listed free hours.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="bg-slate-50 border-t border-slate-100 p-8 sm:px-12 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <a href="findTutor.html" class="px-5 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to Directory
+        </a>
+        <a id="email-mentor-bottom-btn" href="#" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-envelope"></i>
+          Send Direct Email
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryId = urlParams.get('id');
+      const queryName = urlParams.get('name');
+
+      if (!queryId && !queryName) {
+        SmartMentorAPI.showToast('No mentor specified. Returning to search.', 'warning');
+        setTimeout(() => window.location.href = 'findTutor.html', 1500);
+        return;
+      }
+
+      try {
+        const users = await SmartMentorAPI.getUsers();
+        let mentor = null;
+
+        if (Array.isArray(users)) {
+          mentor = users.find(u => {
+            const matchId = queryId && (String(u.id) === queryId || String(u.studentId) === queryId);
+            const matchName = queryName && u.name && u.name.toLowerCase() === queryName.toLowerCase();
+            return matchId || matchName;
+          });
+        }
+
+        if (!mentor) {
+          // Check fallback mock mentors
+          const mockMentors = [
+            {
+              id: 'mock-1',
+              name: 'Tanvir Hossain',
+              studentId: '2020-1-60-011',
+              email: 'tanvir@std.university.edu',
+              department: 'CSE',
+              goodAt: 'Data Structures, Java, Algorithms, React',
+              availableTime: 'Mon & Thu 3:00 PM - 5:00 PM'
+            },
+            {
+              id: 'mock-2',
+              name: 'Sabrina Rahman',
+              studentId: '2020-2-80-045',
+              email: 'sabrina.eee@std.university.edu',
+              department: 'EEE',
+              goodAt: 'Digital Electronics, Signal Processing, MATLAB',
+              availableTime: 'Tue & Sat 4:00 PM - 6:00 PM'
+            },
+            {
+              id: 'mock-3',
+              name: 'Mahbubur Chowdhury',
+              studentId: '2021-1-20-102',
+              email: 'mahbub.bba@std.university.edu',
+              department: 'BBA',
+              goodAt: 'Accounting, Corporate Finance, Business Statistics',
+              availableTime: 'Friday 10:00 AM - 1:00 PM'
+            }
+          ];
+          mentor = mockMentors.find(u => (queryId && (u.id === queryId || u.studentId === queryId)) || (queryName && u.name.toLowerCase() === queryName.toLowerCase()));
+        }
+
+        if (!mentor) {
+          SmartMentorAPI.showToast('Mentor not found in system.', 'error');
+          setTimeout(() => window.location.href = 'findTutor.html', 1500);
+          return;
+        }
+
+        // Render fields
+        document.getElementById('mentor-name').textContent = mentor.name || 'Anonymous Mentor';
+        document.getElementById('mentor-initial').textContent = mentor.name ? mentor.name.charAt(0).toUpperCase() : 'M';
+        document.getElementById('mentor-badge-dept').textContent = mentor.department || 'General';
+        document.getElementById('mentor-id-text').textContent = mentor.studentId || 'N/A';
+        document.getElementById('mentor-good-at').textContent = mentor.goodAt || 'General Mentorship across faculty subjects.';
+        document.getElementById('mentor-available-time').textContent = mentor.availableTime || 'Flexible / Contact via email';
+        document.getElementById('mentor-email').textContent = mentor.email || 'Email not listed';
+
+        // Setup mailto links
+        const mailSubject = encodeURIComponent(`Smart Mentor Session Request - ${mentor.department || ''}`);
+        const mailBody = encodeURIComponent(`Hi ${mentor.name},\n\nI found your profile on Smart Mentor and would love some help regarding...\n\nThanks,\n[My Name]`);
+        const mailHref = `mailto:${mentor.email || ''}?subject=${mailSubject}&body=${mailBody}`;
+
+        document.getElementById('email-mentor-btn').href = mailHref;
+        document.getElementById('email-mentor-bottom-btn').href = mailHref;
+
+      } catch (err) {
+        console.error('Error fetching mentor details:', err);
+        SmartMentorAPI.showToast('Error connecting to mentor database.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

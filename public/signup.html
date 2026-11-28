@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Smart Mentor</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Dynamic Navbar Placeholder -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Container -->
+  <main class="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 p-8 sm:p-12 relative">
+      
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Create an Account</h1>
+        <p class="text-sm text-slate-500 mt-2">Join Smart Mentor as a Student seeking help or a Senior Mentor sharing skills.</p>
+      </div>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="space-y-6">
+        
+        <!-- Category Selector (Student vs Mentor) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+            I want to join as:
+          </label>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="relative flex items-center justify-center p-4 rounded-2xl border-2 cursor-pointer transition border-emerald-500 bg-emerald-50/50 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-900" id="label-student">
+              <input type="radio" name="category" value="student" checked class="sr-only" id="cat-student">
+              <div class="text-center">
+                <i class="fa-solid fa-book-open-reader text-xl mb-1 text-emerald-600 block"></i>
+                <span class="text-sm font-bold block">Student</span>
+                <span class="text-[11px] text-slate-500 block">Seeking academic help</span>
+              </div>
+            </label>
+
+            <label class="relative flex items-center justify-center p-4 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-900" id="label-mentor">
+              <input type="radio" name="category" value="mentor" class="sr-only" id="cat-mentor">
+              <div class="text-center">
+                <i class="fa-solid fa-chalkboard-user text-xl mb-1 text-teal-600 block"></i>
+                <span class="text-sm font-bold block">Mentor</span>
+                <span class="text-[11px] text-slate-500 block">Senior offering guidance</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Two Column Inputs: Name & Student ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Full Name <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-user text-sm"></i>
+              </span>
+              <input type="text" id="name" name="name" required placeholder="e.g. Tanvir Ahmed"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+            </div>
+          </div>
+
+          <div>
+            <label for="studentId" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Student ID <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-id-card text-sm"></i>
+              </span>
+              <input type="text" id="studentId" name="studentId" required placeholder="e.g. 2021-1-60-045"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Inputs: Email & Password -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              University Email <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-envelope text-sm"></i>
+              </span>
+              <input type="email" id="email" name="email" required placeholder="name@std.university.edu"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+            </div>
+          </div>
+
+          <div>
+            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Password <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-lock text-sm"></i>
+              </span>
+              <input type="password" id="password" name="password" required placeholder="••••••••"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Dropdown -->
+        <div>
+          <label for="department" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+            Department <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-building-columns text-sm"></i>
+            </span>
+            <select id="department" name="department" required
+              class="w-full pl-10 pr-8 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition appearance-none">
+              <option value="" disabled selected>Select your department</option>
+              <option value="CSE">Computer Science & Engineering (CSE)</option>
+              <option value="EEE">Electrical & Electronic Engineering (EEE)</option>
+              <option value="NFE">Nutrition & Food Engineering (NFE)</option>
+              <option value="BBA">Bachelor of Business Administration (BBA)</option>
+              <option value="Civil">Civil Engineering</option>
+              <option value="English">Department of English</option>
+              <option value="Pharmacy">Department of Pharmacy</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Good At / Specialization -->
+        <div>
+          <label for="goodAt" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+            Good At / Specialization
+            <span class="text-xs font-normal lowercase text-slate-400">(subjects, topics, languages)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-star text-sm"></i>
+            </span>
+            <input type="text" id="goodAt" name="goodAt" placeholder="e.g. Data Structures, OOP, Python, Circuit Analysis"
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+          </div>
+        </div>
+
+        <!-- Available Time -->
+        <div>
+          <label for="availableTime" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+            Available Time
+            <span class="text-xs font-normal lowercase text-slate-400">(when you can study or mentor)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-clock text-sm"></i>
+            </span>
+            <input type="text" id="availableTime" name="availableTime" placeholder="e.g. Mon & Wed 4:00 PM - 6:00 PM, Weekends"
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submit-btn"
+          class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/35 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Create Account</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="text-center text-xs text-slate-500 pt-2">
+          Already have an account? 
+          <a href="login.html" class="font-bold text-emerald-600 hover:text-emerald-700">Sign in here</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    // Toggle active border styling on category radios
+    const catRadios = document.querySelectorAll('input[name="category"]');
+    catRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('label-student').className = radio.value === 'student'
+          ? 'relative flex items-center justify-center p-4 rounded-2xl border-2 cursor-pointer transition border-emerald-500 bg-emerald-50/50'
+          : 'relative flex items-center justify-center p-4 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300';
+        document.getElementById('label-mentor').className = radio.value === 'mentor'
+          ? 'relative flex items-center justify-center p-4 rounded-2xl border-2 cursor-pointer transition border-emerald-500 bg-emerald-50/50'
+          : 'relative flex items-center justify-center p-4 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300';
+      });
+    });
+
+    // Form submission
+    const form = document.getElementById('signup-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Creating account...</span>';
+
+      const formData = new FormData(form);
+      const userData = {
+        name: formData.get('name').trim(),
+        studentId: formData.get('studentId').trim(),
+        email: formData.get('email').trim(),
+        password: formData.get('password'),
+        category: formData.get('category'),
+        department: formData.get('department'),
+        goodAt: formData.get('goodAt') ? formData.get('goodAt').trim() : '',
+        availableTime: formData.get('availableTime') ? formData.get('availableTime').trim() : ''
+      };
+
+      try {
+        await SmartMentorAPI.createUser(userData);
+        SmartMentorAPI.showToast('Account created successfully! Redirecting to sign in...', 'success');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1200);
+      } catch (err) {
+        console.error('Sign up error:', err);
+        SmartMentorAPI.showToast(err.message || 'Failed to create account. Please ensure server is running.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Create Account</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+    });
+  </script>
+</body>
+</html>

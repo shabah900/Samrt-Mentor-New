@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Smart Mentor</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Dynamic Navbar Placeholder -->
+  <div id="navbar-container"></div>
+
+  <!-- Protected Page Content -->
+  <main class="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+    
+    <!-- Profile Card Container -->
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+      
+      <!-- Top Decorative Banner -->
+      <div class="h-36 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500 relative">
+        <div class="absolute -bottom-12 left-8 sm:left-12 flex items-end gap-5">
+          <div id="profile-avatar" class="w-24 h-24 rounded-3xl bg-white p-1.5 shadow-xl">
+            <div class="w-full h-full rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white text-3xl font-black">
+              <span id="avatar-initial">U</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Header / Main Info -->
+      <div class="pt-16 pb-6 px-8 sm:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900" id="profile-name">Loading...</h1>
+            <span id="profile-badge-category" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Student
+            </span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1 flex items-center gap-2">
+            <i class="fa-solid fa-id-card text-emerald-600"></i>
+            Student ID: <span class="font-semibold text-slate-700" id="profile-student-id">...</span>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="updateInfo.html" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square"></i>
+            Update Information
+          </a>
+          <button id="delete-account-btn" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-trash"></i>
+            Delete Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Profile Attributes Grid -->
+      <div class="p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="space-y-6">
+          <!-- Email -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Address</p>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5" id="profile-email">...</p>
+            </div>
+          </div>
+
+          <!-- Department -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Department</p>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5" id="profile-department">...</p>
+            </div>
+          </div>
+
+          <!-- Account Type -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <i class="fa-solid fa-user-tag"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Account Role</p>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5 capitalize" id="profile-category">...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Specialization / Good At -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Good At / Specialization</p>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5" id="profile-good-at">Not specified</p>
+            </div>
+          </div>
+
+          <!-- Available Time -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Available Time</p>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5" id="profile-available-time">Flexible</p>
+            </div>
+          </div>
+
+          <!-- System Database ID -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <i class="fa-solid fa-fingerprint"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Internal Reference ID</p>
+              <p class="text-sm font-mono text-slate-600 mt-0.5" id="profile-internal-id">...</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Tips Box -->
+      <div class="bg-slate-50 border-t border-slate-100 p-8 sm:px-12 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-slate-500">
+          <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>
+          Keep your availability and course skills updated so peers can connect with you efficiently.
+        </p>
+        <button id="logout-direct-btn" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-slate-100 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-xl font-bold text-slate-900">Delete Account?</h3>
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+        This action is irreversible. All your profile information, mentor listings, and history will be permanently deleted from Smart Mentor.
+      </p>
+      <div class="mt-6 flex gap-3">
+        <button id="cancel-delete-btn" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn" class="flex-1 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-md transition">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    // Authentication guard
+    const studentId = SmartMentorAPI.getStudentId();
+    if (!studentId) {
+      window.location.href = 'login.html';
+    }
+
+    let currentUserId = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const users = await SmartMentorAPI.getUsers();
+        const user = Array.isArray(users) ? users.find(u => String(u.studentId) === String(studentId)) : null;
+
+        if (!user) {
+          SmartMentorAPI.showToast('Profile not found. Please log in again.', 'warning');
+          SmartMentorAPI.clearSession();
+          setTimeout(() => window.location.href = 'login.html', 1500);
+          return;
+        }
+
+        currentUserId = user.id;
+
+        // Populate fields
+        document.getElementById('profile-name').textContent = user.name || 'Anonymous User';
+        document.getElementById('avatar-initial').textContent = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+        document.getElementById('profile-student-id').textContent = user.studentId;
+        document.getElementById('profile-email').textContent = user.email || 'N/A';
+        document.getElementById('profile-department').textContent = user.department || 'Not specified';
+        document.getElementById('profile-category').textContent = user.category || 'student';
+        document.getElementById('profile-good-at').textContent = user.goodAt || 'General Studies';
+        document.getElementById('profile-available-time').textContent = user.availableTime || 'Flexible / On Demand';
+        document.getElementById('profile-internal-id').textContent = user.id || 'N/A';
+
+        // Badge styling
+        const catBadge = document.getElementById('profile-badge-category');
+        if (user.category === 'mentor') {
+          catBadge.textContent = 'Mentor';
+          catBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-200';
+        } else {
+          catBadge.textContent = 'Student';
+          catBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200';
+        }
+
+        // Cache latest name
+        SmartMentorAPI.setSession(user.studentId, user.name);
+
+      } catch (err) {
+        console.error('Error fetching profile:', err);
+        SmartMentorAPI.showToast('Could not load profile from server.', 'error');
+      }
+    });
+
+    // Delete modal controls
+    const deleteBtn = document.getElementById('delete-account-btn');
+    const deleteModal = document.getElementById('delete-modal');
+    const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+    deleteBtn.addEventListener('click', () => deleteModal.classList.remove('hidden'));
+    cancelDeleteBtn.addEventListener('click', () => deleteModal.classList.add('hidden'));
+
+    confirmDeleteBtn.addEventListener('click', async () => {
+      confirmDeleteBtn.disabled = true;
+      confirmDeleteBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Deleting...';
+      try {
+        if (!currentUserId) throw new Error('User identifier missing.');
+        await SmartMentorAPI.deleteUser(currentUserId);
+        SmartMentorAPI.clearSession();
+        SmartMentorAPI.showToast('Account deleted successfully.', 'info');
+        setTimeout(() => window.location.href = 'index.html', 1000);
+      } catch (err) {
+        console.error('Failed to delete account:', err);
+        SmartMentorAPI.showToast('Failed to delete account from server.', 'error');
+        confirmDeleteBtn.disabled = false;
+        confirmDeleteBtn.innerHTML = 'Yes, Delete';
+        deleteModal.classList.add('hidden');
+      }
+    });
+
+    // Direct logout button
+    document.getElementById('logout-direct-btn').addEventListener('click', () => {
+      SmartMentorAPI.clearSession();
+      SmartMentorAPI.showToast('Logged out.', 'info');
+      setTimeout(() => window.location.href = 'index.html', 500);
+    });
+  </script>
+</body>
+</html>

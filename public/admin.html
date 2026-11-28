@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Smart Mentor</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Dynamic Navbar Placeholder -->
+  <div id="navbar-container"></div>
+
+  <!-- Admin Auth Gate Screen -->
+  <div id="admin-auth-screen" class="flex-1 flex items-center justify-center py-16 px-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 p-8 sm:p-10 text-center">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h1 class="text-2xl font-black text-slate-900 tracking-tight">Admin Authentication</h1>
+      <p class="text-xs text-slate-500 mt-2">Enter the system master password to access user management.</p>
+
+      <div id="admin-auth-error" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+        Incorrect master password.
+      </div>
+
+      <form id="admin-auth-form" class="mt-6 space-y-4">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <i class="fa-solid fa-lock text-sm"></i>
+          </span>
+          <input type="password" id="admin-password-input" required placeholder="Enter password (admin1234)"
+            class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-xl shadow-md transition">
+          Unlock Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Protected Admin Panel -->
+  <div id="admin-dashboard" class="hidden flex-1 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
+    
+    <!-- Top Bar -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-1">
+          <i class="fa-solid fa-shield-check"></i> Administrator Mode
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">System User Management</h1>
+        <p class="text-xs text-slate-500 mt-1">Manage all registered Mentors and Students with direct API persistence.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="refresh-users-btn" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+        <button id="admin-lock-btn" class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-lock"></i> Lock
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Users</p>
+          <p class="text-3xl font-black text-slate-900 mt-1" id="stat-total-users">0</p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-users"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Registered Mentors</p>
+          <p class="text-3xl font-black text-teal-600 mt-1" id="stat-mentors">0</p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Registered Students</p>
+          <p class="text-3xl font-black text-emerald-600 mt-1" id="stat-students">0</p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs Container -->
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+      
+      <!-- Tab Headers -->
+      <div class="flex border-b border-slate-200/80 px-6 pt-4 gap-6">
+        <button id="tab-btn-mentors" class="pb-4 border-b-2 border-emerald-600 text-emerald-700 font-bold text-sm flex items-center gap-2">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Mentors Directory</span>
+          <span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800" id="badge-mentors-count">0</span>
+        </button>
+        <button id="tab-btn-students" class="pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-sm flex items-center gap-2">
+          <i class="fa-solid fa-book-open-reader"></i>
+          <span>Students Directory</span>
+          <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700" id="badge-students-count">0</span>
+        </button>
+      </div>
+
+      <!-- Tab Content: Mentors -->
+      <div id="tab-content-mentors" class="p-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[11px] font-bold border-y border-slate-200">
+              <tr>
+                <th class="py-3.5 px-4">Name / ID</th>
+                <th class="py-3.5 px-4">Contact</th>
+                <th class="py-3.5 px-4">Dept</th>
+                <th class="py-3.5 px-4">Specialization</th>
+                <th class="py-3.5 px-4">Availability</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mentors-table-body" class="divide-y divide-slate-100 text-slate-700 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab Content: Students -->
+      <div id="tab-content-students" class="hidden p-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[11px] font-bold border-y border-slate-200">
+              <tr>
+                <th class="py-3.5 px-4">Name / ID</th>
+                <th class="py-3.5 px-4">Contact</th>
+                <th class="py-3.5 px-4">Dept</th>
+                <th class="py-3.5 px-4">Good At</th>
+                <th class="py-3.5 px-4">Available Time</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body" class="divide-y divide-slate-100 text-slate-700 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Delete User Modal -->
+  <div id="admin-delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-slate-100 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <h3 class="text-xl font-bold text-slate-900">Delete User Account?</h3>
+      <p class="text-xs text-slate-500 mt-2">
+        Are you sure you want to delete <span id="target-user-name" class="font-bold text-slate-800"></span> (<span id="target-user-id" class="font-mono"></span>)? This operation cannot be undone.
+      </p>
+      <div class="mt-6 flex gap-3">
+        <button id="cancel-admin-delete" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Cancel
+        </button>
+        <button id="confirm-admin-delete" class="flex-1 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-md transition">
+          Confirm Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    const MASTER_KEY = 'admin1234';
+    const ADMIN_SESSION_KEY = 'sm_admin_unlocked';
+
+    const authScreen = document.getElementById('admin-auth-screen');
+    const dashboard = document.getElementById('admin-dashboard');
+    const authForm = document.getElementById('admin-auth-form');
+    const authError = document.getElementById('admin-auth-error');
+    const lockBtn = document.getElementById('admin-lock-btn');
+    const refreshBtn = document.getElementById('refresh-users-btn');
+
+    // Tab buttons
+    const tabMentorsBtn = document.getElementById('tab-btn-mentors');
+    const tabStudentsBtn = document.getElementById('tab-btn-students');
+    const tabMentorsContent = document.getElementById('tab-content-mentors');
+    const tabStudentsContent = document.getElementById('tab-content-students');
+
+    let allUsersCache = [];
+    let pendingDeleteId = null;
+
+    // Check if session is already unlocked
+    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true') {
+      unlock();
+    }
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('admin-password-input').value;
+      if (pwd === MASTER_KEY) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        unlock();
+      } else {
+        authError.classList.remove('hidden');
+      }
+    });
+
+    lockBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      dashboard.classList.add('hidden');
+      authScreen.classList.remove('hidden');
+      document.getElementById('admin-password-input').value = '';
+      authError.classList.add('hidden');
+      SmartMentorAPI.showToast('Admin session locked.', 'info');
+    });
+
+    function unlock() {
+      authScreen.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      loadAllUsers();
+    }
+
+    // Tabs toggle
+    tabMentorsBtn.addEventListener('click', () => {
+      tabMentorsBtn.className = 'pb-4 border-b-2 border-emerald-600 text-emerald-700 font-bold text-sm flex items-center gap-2';
+      tabStudentsBtn.className = 'pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-sm flex items-center gap-2';
+      tabMentorsContent.classList.remove('hidden');
+      tabStudentsContent.classList.add('hidden');
+    });
+
+    tabStudentsBtn.addEventListener('click', () => {
+      tabStudentsBtn.className = 'pb-4 border-b-2 border-emerald-600 text-emerald-700 font-bold text-sm flex items-center gap-2';
+      tabMentorsBtn.className = 'pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-sm flex items-center gap-2';
+      tabStudentsContent.classList.remove('hidden');
+      tabMentorsContent.classList.add('hidden');
+    });
+
+    async function loadAllUsers() {
+      try {
+        const users = await SmartMentorAPI.getUsers();
+        allUsersCache = Array.isArray(users) ? users : [];
+        renderTables();
+      } catch (err) {
+        console.error('Failed to load users:', err);
+        SmartMentorAPI.showToast('Could not fetch users from backend server.', 'error');
+      }
+    }
+
+    refreshBtn.addEventListener('click', () => {
+      loadAllUsers();
+      SmartMentorAPI.showToast('Data refreshed.', 'info');
+    });
+
+    function renderTables() {
+      const mentors = allUsersCache.filter(u => u.category === 'mentor');
+      const students = allUsersCache.filter(u => u.category !== 'mentor');
+
+      // Update counters
+      document.getElementById('stat-total-users').textContent = allUsersCache.length;
+      document.getElementById('stat-mentors').textContent = mentors.length;
+      document.getElementById('stat-students').textContent = students.length;
+      document.getElementById('badge-mentors-count').textContent = mentors.length;
+      document.getElementById('badge-students-count').textContent = students.length;
+
+      // Render Mentors Table
+      const mentorsTbody = document.getElementById('mentors-table-body');
+      if (mentors.length === 0) {
+        mentorsTbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No mentors registered yet.</td></tr>`;
+      } else {
+        mentorsTbody.innerHTML = mentors.map(m => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-900">${m.name || 'Unnamed'}</div>
+              <div class="text-[11px] font-mono text-slate-500">ID: ${m.studentId || 'N/A'}</div>
+            </td>
+            <td class="py-4 px-4 font-mono text-slate-600">${m.email || 'N/A'}</td>
+            <td class="py-4 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                ${m.department || 'N/A'}
+              </span>
+            </td>
+            <td class="py-4 px-4 max-w-xs truncate" title="${m.goodAt || ''}">${m.goodAt || '—'}</td>
+            <td class="py-4 px-4 max-w-xs truncate" title="${m.availableTime || ''}">${m.availableTime || '—'}</td>
+            <td class="py-4 px-4 text-right">
+              <button onclick="promptDeleteUser('${m.id}', '${escapeQuotes(m.name || '')}', '${m.studentId || ''}')"
+                class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-lg text-xs font-bold transition flex items-center gap-1 ml-auto">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Render Students Table
+      const studentsTbody = document.getElementById('students-table-body');
+      if (students.length === 0) {
+        studentsTbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No students registered yet.</td></tr>`;
+      } else {
+        studentsTbody.innerHTML = students.map(s => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-900">${s.name || 'Unnamed'}</div>
+              <div class="text-[11px] font-mono text-slate-500">ID: ${s.studentId || 'N/A'}</div>
+            </td>
+            <td class="py-4 px-4 font-mono text-slate-600">${s.email || 'N/A'}</td>
+            <td class="py-4 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                ${s.department || 'N/A'}
+              </span>
+            </td>
+            <td class="py-4 px-4 max-w-xs truncate" title="${s.goodAt || ''}">${s.goodAt || '—'}</td>
+            <td class="py-4 px-4 max-w-xs truncate" title="${s.availableTime || ''}">${s.availableTime || '—'}</td>
+            <td class="py-4 px-4 text-right">
+              <button onclick="promptDeleteUser('${s.id}', '${escapeQuotes(s.name || '')}', '${s.studentId || ''}')"
+                class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-lg text-xs font-bold transition flex items-center gap-1 ml-auto">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'");
+    }
+
+    window.promptDeleteUser = function(id, name, studentId) {
+      pendingDeleteId = id;
+      document.getElementById('target-user-name').textContent = name;
+      document.getElementById('target-user-id').textContent = studentId;
+      document.getElementById('admin-delete-modal').classList.remove('hidden');
+    };
+
+    document.getElementById('cancel-admin-delete').addEventListener('click', () => {
+      document.getElementById('admin-delete-modal').classList.add('hidden');
+      pendingDeleteId = null;
+    });
+
+    document.getElementById('confirm-admin-delete').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const btn = document.getElementById('confirm-admin-delete');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Deleting...';
+
+      try {
+        await SmartMentorAPI.deleteUser(pendingDeleteId);
+        SmartMentorAPI.showToast('User deleted successfully.', 'success');
+        document.getElementById('admin-delete-modal').classList.add('hidden');
+        await loadAllUsers();
+      } catch (err) {
+        console.error('Delete error:', err);
+        SmartMentorAPI.showToast(err.message || 'Failed to delete user.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Confirm Delete';
+        pendingDeleteId = null;
+      }
+    });
+  </script>
+</body>
+</html>

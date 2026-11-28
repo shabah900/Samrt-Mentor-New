@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Mentors - Smart Mentor</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Dynamic Navbar Placeholder -->
+  <div id="navbar-container"></div>
+
+  <!-- Page Header & Filter Section -->
+  <header class="py-12 bg-white/80 backdrop-blur-sm border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+          Peer Guidance Directory
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          Find Your Perfect <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Senior Mentor</span>
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Search mentors by university department, specific course code, programming language, or topic of interest.
+        </p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-200/80 flex flex-col sm:flex-row gap-4 items-center">
+        
+        <!-- Text Search -->
+        <div class="relative flex-1 w-full">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </span>
+          <input type="text" id="search-input" placeholder="Search by topic, skill (e.g. Python, OOP, Circuits, Accounting)..."
+            class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+        </div>
+
+        <!-- Department Filter -->
+        <div class="relative w-full sm:w-64">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <i class="fa-solid fa-building-columns text-sm"></i>
+          </span>
+          <select id="department-select"
+            class="w-full pl-10 pr-8 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition appearance-none cursor-pointer">
+            <option value="ALL">All Departments</option>
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="EEE">Electrical & Electronic (EEE)</option>
+            <option value="NFE">Nutrition & Food (NFE)</option>
+            <option value="BBA">Business Admin (BBA)</option>
+            <option value="Civil">Civil Engineering</option>
+            <option value="English">Department of English</option>
+            <option value="Pharmacy">Department of Pharmacy</option>
+          </select>
+          <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400">
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </span>
+        </div>
+
+        <!-- Clear / Reset Filter Button -->
+        <button id="reset-btn" class="w-full sm:w-auto px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Reset</span>
+        </button>
+
+      </div>
+
+      <!-- Quick Department Badges -->
+      <div class="flex flex-wrap items-center gap-2 mt-4 pt-2">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">Filter Quick:</span>
+        <button class="dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition" data-dept="ALL">All</button>
+        <button class="dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition" data-dept="CSE">CSE</button>
+        <button class="dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition" data-dept="EEE">EEE</button>
+        <button class="dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition" data-dept="NFE">NFE</button>
+        <button class="dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition" data-dept="BBA">BBA</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Results Section -->
+  <main class="flex-1 py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Available Mentors</h2>
+        <p class="text-xs text-slate-500 mt-0.5" id="results-count">Showing verified seniors...</p>
+      </div>
+      <a href="signup.html" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:text-emerald-700">
+        <i class="fa-solid fa-chalkboard-user"></i> Become a mentor too
+      </a>
+    </div>
+
+    <!-- Mentors Grid -->
+    <div id="mentors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="col-span-full text-center py-16">
+        <i class="fa-solid fa-spinner fa-spin text-3xl text-emerald-500 mb-3"></i>
+        <p class="text-sm text-slate-500 font-medium">Fetching mentors from campus database...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    let allMentors = [];
+
+    // Elements
+    const searchInput = document.getElementById('search-input');
+    const deptSelect = document.getElementById('department-select');
+    const resetBtn = document.getElementById('reset-btn');
+    const mentorsGrid = document.getElementById('mentors-grid');
+    const resultsCount = document.getElementById('results-count');
+
+    // Parse URL search parameters (e.g. ?dept=CSE or ?q=python)
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialDept = urlParams.get('dept');
+    const initialQuery = urlParams.get('q');
+
+    if (initialDept) {
+      deptSelect.value = initialDept.toUpperCase();
+    }
+    if (initialQuery) {
+      searchInput.value = initialQuery;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const users = await SmartMentorAPI.getUsers();
+        if (Array.isArray(users)) {
+          allMentors = users.filter(u => u.category === 'mentor');
+        }
+      } catch (err) {
+        console.warn('API fetch failed, falling back to mock mentor dataset:', err);
+        allMentors = [
+          {
+            id: 'mock-1',
+            name: 'Tanvir Hossain',
+            studentId: '2020-1-60-011',
+            email: 'tanvir@std.university.edu',
+            department: 'CSE',
+            category: 'mentor',
+            goodAt: 'Data Structures, Java, Algorithms, React',
+            availableTime: 'Mon & Thu 3:00 PM - 5:00 PM'
+          },
+          {
+            id: 'mock-2',
+            name: 'Sabrina Rahman',
+            studentId: '2020-2-80-045',
+            email: 'sabrina.eee@std.university.edu',
+            department: 'EEE',
+            category: 'mentor',
+            goodAt: 'Digital Electronics, Signal Processing, MATLAB',
+            availableTime: 'Tue & Sat 4:00 PM - 6:00 PM'
+          },
+          {
+            id: 'mock-3',
+            name: 'Mahbubur Chowdhury',
+            studentId: '2021-1-20-102',
+            email: 'mahbub.bba@std.university.edu',
+            department: 'BBA',
+            category: 'mentor',
+            goodAt: 'Accounting, Corporate Finance, Business Statistics',
+            availableTime: 'Friday 10:00 AM - 1:00 PM'
+          },
+          {
+            id: 'mock-4',
+            name: 'Amina Khatun',
+            studentId: '2021-3-40-022',
+            email: 'amina.nfe@std.university.edu',
+            department: 'NFE',
+            category: 'mentor',
+            goodAt: 'Food Microbiology, Biochemistry, Nutrition Analysis',
+            availableTime: 'Wed & Sun 2:00 PM - 4:00 PM'
+          },
+          {
+            id: 'mock-5',
+            name: 'Farhan Kabir',
+            studentId: '2020-1-60-280',
+            email: 'farhan.cse@std.university.edu',
+            department: 'CSE',
+            category: 'mentor',
+            goodAt: 'Database Systems, SQL, Spring Boot, Web Security',
+            availableTime: 'Tuesday & Thursday 6:00 PM - 8:00 PM'
+          }
+        ];
+      }
+
+      applyFilters();
+    });
+
+    function applyFilters() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const selectedDept = deptSelect.value;
+
+      const filtered = allMentors.filter(mentor => {
+        // Department check
+        const matchDept = (selectedDept === 'ALL' || !selectedDept) ||
+          (mentor.department && mentor.department.toLowerCase() === selectedDept.toLowerCase());
+
+        // Search check
+        const nameText = (mentor.name || '').toLowerCase();
+        const goodAtText = (mentor.goodAt || '').toLowerCase();
+        const deptText = (mentor.department || '').toLowerCase();
+
+        const matchSearch = !searchTerm ||
+          nameText.includes(searchTerm) ||
+          goodAtText.includes(searchTerm) ||
+          deptText.includes(searchTerm);
+
+        return matchDept && matchSearch;
+      });
+
+      renderMentors(filtered);
+    }
+
+    function renderMentors(mentors) {
+      resultsCount.textContent = `Found ${mentors.length} mentor${mentors.length === 1 ? '' : 's'}`;
+
+      if (mentors.length === 0) {
+        mentorsGrid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-slate-200">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+              <i class="fa-solid fa-user-slash"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">No Mentors Found</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              We couldn't find any mentors matching your search filters. Try adjusting the keywords or selecting "All Departments".
+            </p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-sm hover:bg-emerald-700 transition">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      mentorsGrid.innerHTML = mentors.map(m => {
+        const mentorId = m.id || m.studentId;
+        const initial = m.name ? m.name.charAt(0).toUpperCase() : 'M';
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all transform hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <!-- Header with avatar & department -->
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white font-black text-xl flex items-center justify-center shadow-md shadow-emerald-500/20 flex-shrink-0">
+                  ${initial}
+                </div>
+                <span class="px-3 py-1 bg-emerald-50 text-emerald-800 font-bold text-xs rounded-full border border-emerald-200">
+                  ${m.department || 'General'}
+                </span>
+              </div>
+
+              <!-- Name and Student ID -->
+              <h3 class="text-lg font-bold text-slate-900">${m.name || 'Anonymous Senior'}</h3>
+              <p class="text-xs text-slate-400 font-medium">Student ID: ${m.studentId || 'N/A'}</p>
+
+              <!-- Specialization Badges -->
+              <div class="mt-4 pt-4 border-t border-slate-100 space-y-2.5">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    <i class="fa-solid fa-award text-emerald-500 mr-1"></i> Specialization:
+                  </span>
+                  <p class="text-xs font-semibold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                    ${m.goodAt || 'General Course Mentorship'}
+                  </p>
+                </div>
+
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    <i class="fa-solid fa-clock text-blue-500 mr-1"></i> Available Hours:
+                  </span>
+                  <p class="text-xs font-medium text-slate-600">
+                    ${m.availableTime || 'Flexible / Contact via email'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Details Button -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Active Senior
+              </span>
+              <a href="mentorDetails.html?id=${encodeURIComponent(mentorId)}"
+                class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5">
+                <span>Details</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetFilters() {
+      searchInput.value = '';
+      deptSelect.value = 'ALL';
+      updateQuickButtons('ALL');
+      applyFilters();
+    }
+
+    function updateQuickButtons(dept) {
+      document.querySelectorAll('.dept-quick-btn').forEach(btn => {
+        if (btn.dataset.dept === dept) {
+          btn.className = 'dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        } else {
+          btn.className = 'dept-quick-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400';
+        }
+      });
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', applyFilters);
+    deptSelect.addEventListener('change', () => {
+      updateQuickButtons(deptSelect.value);
+      applyFilters();
+    });
+    resetBtn.addEventListener('click', resetFilters);
+
+    document.querySelectorAll('.dept-quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        deptSelect.value = btn.dataset.dept;
+        updateQuickButtons(btn.dataset.dept);
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>

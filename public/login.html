@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Smart Mentor</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Dynamic Navbar Placeholder -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Container -->
+  <main class="flex-1 flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 p-8 sm:p-10 relative">
+      
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-gradient-to-tr from-emerald-500 to-teal-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg shadow-emerald-500/20">
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </div>
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Welcome Back</h1>
+        <p class="text-sm text-slate-500 mt-2">Sign in using your Student ID and Password</p>
+      </div>
+
+      <!-- Error Message Banner -->
+      <div id="error-banner" class="hidden mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-circle-exclamation text-base flex-shrink-0"></i>
+        <span id="error-banner-text">Invalid Student ID or Password.</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-5">
+        
+        <div>
+          <label for="studentId" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+            Student ID <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-id-card text-sm"></i>
+            </span>
+            <input type="text" id="studentId" name="studentId" required placeholder="e.g. 2021-1-60-045"
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+            Password <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-lock text-sm"></i>
+            </span>
+            <input type="password" id="password" name="password" required placeholder="••••••••"
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+          </div>
+        </div>
+
+        <button type="submit" id="login-btn"
+          class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/35 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Sign In</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="text-center text-xs text-slate-500 pt-2">
+          Don't have an account yet? 
+          <a href="signup.html" class="font-bold text-emerald-600 hover:text-emerald-700">Register now</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (SmartMentorAPI.isAuthenticated()) {
+      window.location.href = 'userInfo.html';
+    }
+
+    const form = document.getElementById('login-form');
+    const loginBtn = document.getElementById('login-btn');
+    const errorBanner = document.getElementById('error-banner');
+    const errorBannerText = document.getElementById('error-banner-text');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBanner.classList.add('hidden');
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying...</span>';
+
+      const studentIdInput = document.getElementById('studentId').value.trim();
+      const passwordInput = document.getElementById('password').value;
+
+      try {
+        const users = await SmartMentorAPI.getUsers();
+        if (!Array.isArray(users)) {
+          throw new Error('Unexpected response format from server.');
+        }
+
+        const matchedUser = users.find(u => 
+          String(u.studentId).toLowerCase() === studentIdInput.toLowerCase() && 
+          String(u.password) === passwordInput
+        );
+
+        if (matchedUser) {
+          SmartMentorAPI.setSession(matchedUser.studentId, matchedUser.name);
+          SmartMentorAPI.showToast('Login successful! Redirecting...', 'success');
+          setTimeout(() => {
+            window.location.href = 'userInfo.html';
+          }, 800);
+        } else {
+          errorBannerText.textContent = 'Invalid Student ID or Password. Please try again.';
+          errorBanner.classList.remove('hidden');
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = '<span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>';
+        }
+      } catch (err) {
+        console.error('Login error:', err);
+        errorBannerText.textContent = err.message || 'Could not connect to backend server at http://localhost:8080.';
+        errorBanner.classList.remove('hidden');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+    });
+  </script>
+</body>
+</html>

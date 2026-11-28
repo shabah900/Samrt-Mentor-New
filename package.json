@@ -1,0 +1,12 @@
+{
+  "name": "smart-mentor",
+  "version": "1.0.0",
+  "description": "Full-stack Peer Mentoring Web Application",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node server/test_server.js"
+  },
+  "author": "Md Mahajub Al Shabah",
+  "license": "ISC"
+}
